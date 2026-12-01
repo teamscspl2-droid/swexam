@@ -1,0 +1,7 @@
+SWETARK TALENT DEVELOPMENT PROGRAMME
+
+Double-click index.html to open the offline demo. No launcher or server is needed.
+
+Fictional learner progress is stored in this browser only. Keep the JavaScript, CSS, and logo files beside index.html.
+
+Use fictional data and sample files only. There is no automatic Excel export or cloud sync.

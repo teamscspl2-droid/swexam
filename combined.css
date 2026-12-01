@@ -1,0 +1,103 @@
+
+/* Original EXAM theme, with the focus of the architectural preview. */
+.hero {grid-template-columns:minmax(0,1.16fr) minmax(0,.94fr);gap:clamp(20px,3.8vw,54px)}
+.hero-signal{position:relative;overflow:hidden;isolation:isolate;width:100%;max-width:435px;margin:0 auto;border:1px solid #e9c1845c;border-radius:16px;background:#213247;box-shadow:0 13px 33px #07122463}
+.arch-art{display:block;width:100%;height:auto}
+.hero-signal figcaption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border-top:1px solid #e9c18442;background:#101e31ed;color:#eed4a5;font-size:9px;font-weight:700;letter-spacing:.15em}
+.operations{margin:33px 0 30px}
+.section-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px}
+.section-label h2{font-size:clamp(26px,3.1vw,39px)}
+.section-label p{color:var(--muted);font-size:14px}
+.flow-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.phase{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(16px,2.4vw,25px);border:1px solid var(--line);border-radius:17px;background:var(--card);transition:box-shadow .32s var(--ease),border-color .32s var(--ease)}
+.flow-board .phase{background:#fbf5e8;border-color:#e8d7b9}
+.flow-board .phase.feature{background:#f3e7cd;border-color:#d9be91}
+.flow-board .phase:is(:hover,:focus-within){border-color:#aa824c;box-shadow:0 9px 22px #16293d13}
+.phase-no{position:absolute;top:18px;right:19px;color:#946c3f;font:400 17px Georgia,serif}
+.phase small{font-size:10px;letter-spacing:.13em;font-weight:800;color:#785324;margin-bottom:9px}
+.phase h3{font:400 clamp(20px,2.25vw,27px)/1.1 Georgia,serif}
+.phase p{color:var(--muted);font-size:14px;margin:10px 0 16px}
+.phase .btn{margin-top:auto;text-align:center}
+[data-motion=on] .enter{animation:combined-entrance .58s var(--ease) both;animation-delay:calc(var(--order,0)*65ms)}
+@keyframes combined-entrance{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+[data-motion=off] .hero *,[data-motion=off] .operations *{animation:none!important;transition:none!important}
+#motion-switch{margin-inline:8px 0}
+@media(max-width:850px){.flow-board{gap:10px}}
+@media(max-width:690px){.flow-board{grid-template-columns:1fr}.phase{min-height:0}}
+@media(max-width:590px){.hero{grid-template-columns:1fr;gap:22px}.hero-signal{max-width:355px}.operations{margin-top:23px}}
+/* Architectural study: a quiet camera drift with distinct depth planes. */
+[data-motion=on] .hero-signal { perspective:850px; }
+[data-motion=on] .hero-signal .arch-art {
+  transform:rotateX(var(--arch-rx,0deg)) rotateY(var(--arch-ry,0deg)) scale(1.05);
+  transition:transform .64s var(--ease);
+}
+[data-motion=on] .arch-sky {
+  transform:translate(var(--sky-x,0px),var(--sky-y,0px));
+  transition:transform .9s var(--ease);
+}
+[data-motion=on] .arch-depth {
+  transform:translate(var(--plane-x,0px),var(--plane-y,0px));
+  transition:transform .72s var(--ease);
+}
+.arch-main {--plane-x:var(--main-x);--plane-y:var(--main-y)}
+.arch-side {--plane-x:var(--side-x);--plane-y:var(--side-y)}
+.arch-steps {--plane-x:var(--steps-x);--plane-y:var(--steps-y)}
+[data-motion=on] .arch-main > path {animation:arch-drift 10s ease-in-out infinite alternate;--drift-x:6px;--drift-y:-3px}
+[data-motion=on] .arch-side > path {animation:arch-drift 10s ease-in-out infinite alternate;--drift-x:-8px;--drift-y:2px}
+[data-motion=on] .arch-glow {animation:arch-warmth 10s ease-in-out infinite alternate}
+[data-motion=on] .arch-sun {animation:arch-sunlight 10s ease-in-out infinite alternate}
+[data-motion=on] .arch-shaft {animation:arch-shift 10s ease-in-out infinite alternate}
+[data-motion=on] .hero-signal.enter .arch-art { animation:arch-arrive 1.4s var(--ease) both;animation-fill-mode:backwards }
+@keyframes arch-drift {from{transform:translate(0,0)}to{transform:translate(var(--drift-x),var(--drift-y))}}
+@keyframes arch-warmth {from{transform:translate(-17px,8px);opacity:.46}to{transform:translate(19px,-9px);opacity:1}}
+@keyframes arch-sunlight {from{transform:translate(-13px,8px)}to{transform:translate(14px,-7px)}}
+@keyframes arch-shift {from{transform:translate(-31px,0);opacity:.19}to{transform:translate(30px,0);opacity:.49}}
+@keyframes arch-arrive {from{transform:scale(1.13) translateY(6px);opacity:.75}to{transform:scale(1.05);opacity:1}}
+@media(prefers-reduced-motion:reduce){[data-motion=on] .hero-signal .arch-art,[data-motion=on] .arch-sky,[data-motion=on] .arch-depth{transform:none}}
+
+#sheet-status{font-size:11px;display:inline-block;margin-inline:8px}
+.footer>div{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+/* Shared Swetark shell: match PartnerSphere without changing SWEXAM content. */
+.shell{width:min(1190px,calc(100% - 64px))}
+.top{position:sticky;top:0;z-index:18;background:#fcfbf6f5;border-bottom:1px solid #d9ded7;box-shadow:0 6px 24px #1128380c}
+.top .topbar{min-height:84px;gap:20px}
+.top .identity{display:inline-flex;align-items:center;gap:12px;color:#10283a;font:400 23px/1.1 Georgia,serif}
+.top .identity .brand-logo{display:block;width:36px;height:44px;object-fit:contain;filter:drop-shadow(0 3px 3px #51210036)}
+.top .identity small{display:block;margin:0 0 4px;font:700 10px system-ui;letter-spacing:.2em;text-transform:uppercase}
+.top .identity b{display:block;font:inherit;letter-spacing:normal}
+.top nav{justify-content:flex-start;gap:8px}
+.top nav button{padding:10px 13px;color:#10283a;font-weight:650}
+.top nav button:is(:hover,[aria-current=page]){background:#edf1eb}
+.top nav button[aria-current=page]{color:#194b45}
+@media(max-width:850px){
+ .shell{width:calc(100% - 36px)}
+ .top .topbar{min-height:84px;align-items:flex-start;flex-direction:column;gap:8px;padding:14px 0 10px}
+}
+@media(max-width:540px){
+ .shell{width:calc(100% - 28px)}
+ .top nav{gap:2px}
+ .top nav button{padding:8px;font-size:12px}
+}
+
+/* Phone navigation mirrors PartnerSphere while preserving the desktop tabs. */
+.phone-menu{display:none}
+@media(max-width:600px){
+ html{scroll-padding-top:84px}
+ .top .topbar{position:relative;min-height:64px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:9px 0}
+ .top .identity{gap:8px;min-width:0;flex:0 1 auto;font-size:clamp(15px,4.2vw,21px)}
+ .top .identity .brand-logo{flex:none;width:32px;height:39px}
+ .top .identity small{font-size:9px}
+ .top .phone-menu{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;padding:7px 11px;border:1px solid #b9a47b;border-radius:10px;background:#fffdf8;color:#162638;font-size:13px;font-weight:650}
+ .phone-menu-icon{display:block;width:16px;height:12px;border-block:2px solid currentColor;position:relative}
+ .phone-menu-icon:after{content:"";position:absolute;inset:3px 0 auto;border-top:2px solid currentColor}
+ .top nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:2;flex-direction:column;align-items:stretch;gap:3px;padding:7px;background:#fffdf8;border:1px solid #ded3bd;border-radius:12px;box-shadow:0 12px 32px #12294126;max-height:65vh;overflow:auto;overscroll-behavior:contain}
+ .top .phone-menu[aria-expanded="true"]+nav{display:flex}
+ .top nav button{width:100%;min-height:44px;text-align:left;font-size:14px;padding-inline:12px}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero .btn,.choice,.marks button{min-height:44px}
+ .marks button{min-width:44px}
+ .footer>div{justify-content:flex-start}
+ select,input:not([type=radio]):not([type=checkbox]),textarea{font-size:16px}
+ .receipt{overflow-wrap:anywhere}
+}

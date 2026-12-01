@@ -1,0 +1,33 @@
+.control{border-radius:100px;border:1px solid #92785a6b;background:none;padding:8px 16px;color:inherit;font-weight:650;letter-spacing:.015em;white-space:nowrap}
+.control:hover{background:#bd956326}
+#scene{position:fixed;inset:0;z-index:100;overflow:hidden;isolation:isolate;color:#eedec7}
+#navy{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#192b49 0%,#0a142a 48%,#060d1e 82%)}
+#navy:after{content:"";position:absolute;inset:0;opacity:.2;background:repeating-linear-gradient(0deg,transparent 0 3px,#aebfef13 4px,transparent 5px)}
+#halo{position:absolute;top:50%;left:50%;width:min(78vw,780px);height:min(75vh,570px);translate:-50% -50%;background:radial-gradient(ellipse,#6987c12f,transparent 67%);pointer-events:none}
+#lockup{position:absolute;inset:0;display:flex;gap:clamp(4px,1.1vw,15px);align-items:center;justify-content:center;visibility:hidden;pointer-events:none}
+#lockup .slot,#mark{width:clamp(105px,29vw,258px);height:clamp(126px,min(35vw,42vh),310px)}
+#shelf{height:clamp(126px,min(35vw,42vh),310px);display:flex;align-items:flex-end;padding-bottom:clamp(21px,min(7.1vw,9vh),69px)}
+#wordframe{overflow:hidden;padding:8px 5px 10px 0}
+#word{display:block;font:600 clamp(19px,5.3vw,69px)/.97 Georgia,serif;letter-spacing:.12em;white-space:nowrap;opacity:0}.intro-wordmark{display:block;color:#ecd9b7;background:linear-gradient(174deg,#fff3d6 12%,#d8ad70 92%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.intro-tagline-line{display:block;contain:inline-size;margin-top:.085em}.intro-tagline{display:block;width:calc(100% - .075em);height:auto;overflow:visible}.intro-tagline text{fill:#ecd7b1;font:650 19px system-ui,sans-serif}
+
+#mark{position:absolute;display:block;object-fit:contain;top:50%;left:50%;transform-origin:center;z-index:4;pointer-events:none;filter:drop-shadow(0 12px 28px #d8a76c44);opacity:0}
+#dust{position:absolute;inset:0;pointer-events:none}
+#dust i{position:absolute;border-radius:50%;background:#f0ca88;box-shadow:0 0 7px #f0ca8877}
+#skip{position:absolute;z-index:5;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:#09132893}
+#replay{background:#fff9ef;color:var(--ink);font-size:13px}#replay:hover{background:#f6e8d5}
+@media(max-height:420px){#lockup .slot,#mark{width:clamp(90px,22vw,165px);height:clamp(105px,39vh,180px)}#shelf{height:clamp(105px,39vh,180px);padding-bottom:22px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.motion-target-hidden{visibility:hidden}
+#cursor-halo{position:fixed;inset:0 auto auto 0;width:0;height:0;z-index:110;pointer-events:none;opacity:0;transition:opacity .18s ease}
+#cursor-halo:not([data-state="off"]){opacity:1}
+#cursor-halo span{position:absolute;width:26px;height:26px;inset:-13px auto auto -13px;border-radius:50%;border:1px solid #a57442;box-shadow:0 0 0 1px #ffefd456;transform:scale(.56);opacity:.36;transition:transform .34s cubic-bezier(.2,.72,.23,1),opacity .25s ease,border-color .25s ease,background .25s ease}
+#cursor-halo[data-state="hover"] span{transform:scale(1.10);opacity:.85;border-color:#b98743;background:#ebba6b15}
+#cursor-halo[data-state="press"] span{transform:scale(.81);opacity:1;background:#ebba6b33}
+@media(any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
+ body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2226%22%20viewBox%3D%220%200%2024%2026%22%3E%3Cpath%20d%3D%22M4%203.4l13.8%2011.1-6.8.8-3.6%205.1z%22%20fill%3D%22%23edc989%22%20stroke%3D%22%23142036%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 4,auto}
+ button:not(:disabled),a[href],summary{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2226%22%20viewBox%3D%220%200%2024%2026%22%3E%3Cpath%20d%3D%22M4%203.4l13.8%2011.1-6.8.8-3.6%205.1z%22%20fill%3D%22%23fff0c5%22%20stroke%3D%22%23142036%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 4,pointer}
+ input,textarea,[contenteditable=true]{cursor:text}
+}
+@media(prefers-reduced-motion:reduce){#cursor-halo{display:none}}
